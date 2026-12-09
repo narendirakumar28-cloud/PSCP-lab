@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define SUBJECTS 3
+
+// Structure declaration
+struct Student
+{
+    int roll;
+    char name[50];
+    int marks[SUBJECTS];
+};
+
+// Union declaration
+union Details
+{
+    int age;
+    float percentage;
+};
+
+// Recursive function
+int totalMarks(int marks[], int n)
+{
+    if (n == 0)
+        return 0;
+
+    return marks[n - 1] + totalMarks(marks, n - 1);
+}
+
+// Function to calculate grade
+char calculateGrade(float avg)
+{
+    if (avg >= 90)
+        return 'A';
+    else if (avg >= 75)
+        return 'B';
+    else if (avg >= 50)
+        return 'C';
+    else
+        return 'F';
+}
+
